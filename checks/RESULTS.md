@@ -3,7 +3,7 @@
 Written by `bash checks/run_checks.sh`, which builds every table and figure with the
 default settings of its script and compares each with the paper by code.
 
-7 checks agree; 15 are not built because `archive/` has no stored runs.
+All 22 checks agree.
 
 ## Tables
 
@@ -21,15 +21,15 @@ have no numbers to compare.
 | Table 5 | 18 | 18 | - | OK |
 | `data/pursnani.csv` | 18 | 18 | - | OK |
 | Table 6 | 24 | 24 | 0.0000 | OK |
-| Table 7 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 8 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 9 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 10 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 11 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 12 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 13 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 14 | 240 | - | - | not built: no stored runs in archive/ |
-| Table 15 | 240 | - | - | not built: no stored runs in archive/ |
+| Table 7 | 240 | 240 | 0.0000 | OK |
+| Table 8 | 240 | 240 | 0.0000 | OK |
+| Table 9 | 240 | 240 | 0.0000 | OK |
+| Table 10 | 240 | 240 | 0.0000 | OK |
+| Table 11 | 240 | 240 | 0.0000 | OK |
+| Table 12 | 240 | 240 | 0.0000 | OK |
+| Table 13 | 240 | 240 | 0.0000 | OK |
+| Table 14 | 240 | 240 | 0.0000 | OK |
+| Table 15 | 240 | 240 | 0.0000 | OK |
 
 Columns of Table 6, compared in the printed order:
 
@@ -53,10 +53,10 @@ when they differ by at most 0.0001.
 
 | Figure | Compared with | Points | Equal | Largest difference | Status |
 |---|---|---|---|---|---|
-| Figure 1 | figure of 2018-01-23 | 720 | - | - | not built: no stored runs in archive/ |
-| Figure 1 | figure drawn by the script | 720 | - | - | not built: no stored runs in archive/ |
-| Figure 2 | figure of 2018-01-23 | 720 | - | - | not built: no stored runs in archive/ |
-| Figure 2 | figure drawn by the script | 720 | - | - | not built: no stored runs in archive/ |
-| Figure 3 | figure of 2018-01-23 | 720 | - | - | not built: no stored runs in archive/ |
-| Figure 3 | figure drawn by the script | 720 | - | - | not built: no stored runs in archive/ |
+| Figure 1 | figure of 2018-01-23 | 720 | 720 | 0.00005 | OK |
+| Figure 1 | figure drawn by the script | 720 | 720 | 0.00005 | OK |
+| Figure 2 | figure of 2018-01-23 | 720 | 720 | 0.00003 | OK |
+| Figure 2 | figure drawn by the script | 720 | 720 | 0.00003 | OK |
+| Figure 3 | figure of 2018-01-23 | 720 | 720 | 0.00004 | OK |
+| Figure 3 | figure drawn by the script | 720 | 720 | 0.00003 | OK |
 
