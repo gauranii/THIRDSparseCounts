@@ -126,7 +126,7 @@
             "Other commands:"
             (row "test" "unit tests of R/ and python/riskdiff/ in the current directory")
             (row "versions" "print the software versions")
-            (row "help" "print this list")
+            (row "help" "print this list (also: nix run . -- --help)")
             "  nix flake check          build every output, compare it with the paper and R with Python, run the unit tests"
             "  nix develop              a shell with the same R and Python"
             ""
@@ -140,6 +140,14 @@
             "The test command passes its arguments to pytest."
           ]
         );
+
+      helpApp = pkgs: {
+        type = "app";
+        program = "${pkgs.writeShellScript "riskdiff-help" ''
+          printf '%b\n' "${helpText}"
+        ''}";
+        meta.description = "List every command";
+      };
     in
     {
       devShells = forEachSystem (pkgs: {
@@ -177,13 +185,9 @@
             ''}";
             meta.description = "Run the unit tests of the R and the Python code in the current directory";
           };
-          help = {
-            type = "app";
-            program = "${pkgs.writeShellScript "riskdiff-help" ''
-              printf '%b\n' "${helpText}"
-            ''}";
-            meta.description = "List every command";
-          };
+          help = helpApp pkgs;
+          # `nix run . -- --help` prints the same list.
+          default = helpApp pkgs;
         }
       );
 
