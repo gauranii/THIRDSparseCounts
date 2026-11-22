@@ -76,6 +76,8 @@ n1_design <- function(design, k) {
 #' @param k Number of studies.
 #' @return Numeric vector of length `k`.
 draw_pi <- function(setting, k) {
+  # Draws from the stream of the block, started by set.seed(8791) in simulate_block(); the
+  # order of the draws is what reproduces the 2018 runs.
   if (!is.null(setting$value)) rep(setting$value, k) else runif(k, setting$lower, setting$upper)
 }
 

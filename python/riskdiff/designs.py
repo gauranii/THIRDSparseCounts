@@ -90,6 +90,8 @@ def draw_pi(setting, k):
     PI_SETTINGS["power"]), k (number of studies).
     Returns: float array of length k.
     """
+    # Draws from the stream of the block, started by set_seed(8791) in simulate_block(); the
+    # order of the draws is what reproduces the 2018 runs.
     if "value" in setting:
         return np.full(k, setting["value"])
     return rng.runif(k, setting["lower"], setting["upper"])
