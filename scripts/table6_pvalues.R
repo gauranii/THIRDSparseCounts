@@ -15,5 +15,5 @@ source("R/setup.R")
 opts <- parse_args()
 
 table <- table6_pvalues(PATHS)
-write.csv(table, output_file(PATHS$results, "table6_pvalues.csv"), row.names = FALSE)
-print(table, row.names = FALSE)
+write_csv(table, output_file(PATHS$results, "table6_pvalues.csv"))
+print_table(table)

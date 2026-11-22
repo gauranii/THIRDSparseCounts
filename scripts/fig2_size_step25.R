@@ -26,5 +26,5 @@ opts <- parse_args(simulation_options())
 
 rates <- simulated_rates("size", DESIGN, opts, PATHS)
 plot_data <- size_plot_data(rates)
-write.csv(plot_data, output_file(PATHS$results, "fig2_size_step25.csv"), row.names = FALSE)
+write_csv(plot_data, output_file(PATHS$results, "fig2_size_step25.csv"))
 size_figure(plot_data, output_file(PATHS$figures, "Fig2_size_n1-step25.pdf"))

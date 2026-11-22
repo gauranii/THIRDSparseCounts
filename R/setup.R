@@ -135,3 +135,55 @@ simulation_options <- function(settings = PAPER) {
 log_message <- function(msg, ...) {
   cat(format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "-", sprintf(msg, ...), "\n")
 }
+
+# ----- Tables -----
+
+#' The cells of a table as text.
+#'
+#' A whole number is written without decimals, another number with up to 15
+#' significant digits, a missing value as NA.
+#'
+#' @param table Data frame.
+#' @return Character matrix; the first row is the header.
+table_cells <- function(table) {
+  cell <- function(column) {
+    if (is.numeric(column)) {
+      text <- sprintf("%.15g", column)
+      text[is.na(column)] <- "NA"
+      text
+    } else {
+      ifelse(is.na(column), "NA", as.character(column))
+    }
+  }
+  cells <- vapply(table, cell, character(nrow(table)))
+  rbind(names(table), matrix(cells, nrow = nrow(table)), deparse.level = 0)
+}
+
+#' Write a table as a csv file.
+#'
+#' A cell with a comma or a quotation mark is put in quotation marks.
+#'
+#' @param table Data frame.
+#' @param file Path.
+#' @return NULL, invisibly.
+write_csv <- function(table, file) {
+  cells <- table_cells(table)
+  quoted <- grepl("[,\"]", cells)
+  cells[quoted] <- paste0("\"", gsub("\"", "\"\"", cells[quoted]), "\"")
+  writeLines(apply(cells, 1, paste, collapse = ","), file)
+  invisible(NULL)
+}
+
+#' Print a table: the first column left-aligned, the others right-aligned.
+#'
+#' @param table Data frame.
+#' @return NULL, invisibly.
+print_table <- function(table) {
+  cells <- table_cells(table)
+  for (j in seq_len(ncol(cells))) {
+    cells[, j] <- formatC(cells[, j], width = max(nchar(cells[, j])),
+                          flag = if (j == 1) "-" else "")
+  }
+  cat(sub(" +$", "", apply(cells, 1, paste, collapse = "  ")), sep = "\n")
+  invisible(NULL)
+}

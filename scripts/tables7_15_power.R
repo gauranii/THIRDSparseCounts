@@ -26,8 +26,7 @@ opts <- parse_args(simulation_options())
 rates <- simulated_rates("power", names(N1_DESIGNS), opts, PATHS)
 for (number in sort(unique(rates$table))) {
   table <- power_table(rates, number)
-  write.csv(table, output_file(PATHS$results, sprintf("table%d_power.csv", number)),
-            row.names = FALSE)
+  write_csv(table, output_file(PATHS$results, sprintf("table%d_power.csv", number)))
   cat(sprintf("\nTable %d\n", number))
-  print(table, row.names = FALSE)
+  print_table(table)
 }

@@ -105,7 +105,7 @@ run_blocks <- function(kind, block_table, folder, B, cores = 1, settings = PAPER
     result <- simulate_block(kind, block$design, block$pi, block$k, B,
                              seed = settings$seed, alpha = settings$alpha)
     file <- file.path(folder, block$file)
-    write.csv(result, file, row.names = FALSE, quote = FALSE)
+    write_csv(result, file)
     log_message("wrote %s", file)
     file
   }

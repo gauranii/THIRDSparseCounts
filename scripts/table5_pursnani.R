@@ -15,5 +15,5 @@ source("R/setup.R")
 opts <- parse_args()
 
 table <- study_table("pursnani", read_study_data("pursnani", PATHS))
-write.csv(table, output_file(PATHS$results, "table5_pursnani.csv"), row.names = FALSE)
-print(table, row.names = FALSE)
+write_csv(table, output_file(PATHS$results, "table5_pursnani.csv"))
+print_table(table)

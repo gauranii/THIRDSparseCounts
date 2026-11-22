@@ -16,5 +16,5 @@ source("R/setup.R")
 opts <- parse_args()
 
 table <- settings_table()
-write.csv(table, output_file(PATHS$results, "table1_settings.csv"), row.names = FALSE)
-print(table, row.names = FALSE)
+write_csv(table, output_file(PATHS$results, "table1_settings.csv"))
+print_table(table)

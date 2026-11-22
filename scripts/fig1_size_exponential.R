@@ -26,5 +26,5 @@ opts <- parse_args(simulation_options())
 
 rates <- simulated_rates("size", DESIGN, opts, PATHS)
 plot_data <- size_plot_data(rates)
-write.csv(plot_data, output_file(PATHS$results, "fig1_size_exponential.csv"), row.names = FALSE)
+write_csv(plot_data, output_file(PATHS$results, "fig1_size_exponential.csv"))
 size_figure(plot_data, output_file(PATHS$figures, "Fig1_size_n1-exponential.pdf"))
