@@ -1,0 +1,10 @@
+study,events_treatment,n_treatment,events_control,n_control
+MASS-1 (5 years) 1995,4,72,6,72
+DEFER (5 years) 2001,5,90,6,91
+ACME-2 (5 years) 1997,7,51,9,50
+ALKK (5 years) 2003,6,149,17,151
+SWISS-2 (10.2 years) 2007,6,96,22,105
+MASS-2 (5 years) 2004,28,205,35,203
+RITA-2 (7 years) 1997,43,504,43,514
+BARI 2D (5 years) 2009,86,798,82,807
+COURAGE (5 years) 2007,85,1149,95,1138
