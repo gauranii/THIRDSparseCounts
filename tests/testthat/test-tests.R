@@ -9,7 +9,7 @@
 # -----------------------------------------------------------------------------
 
 test_that("risk_differences gives the differences and their variances", {
-  d <- do.call(risk_differences, SMALL)
+  d <- risk_differences(x1 = c(1, 2, 3), x2 = c(2, 2, 2), n1 = c(10, 10, 10), n2 = c(10, 10, 10))
   expect_equal(d$y, c(-0.1, 0, 0.1))
   expect_equal(d$theta1, c(0.09, 0.16, 0.21))
   expect_equal(d$theta2, rep(0.16, 3))
@@ -73,14 +73,14 @@ test_that("zlwls is the log transformation of Lui and Kelly", {
 })
 
 test_that("zwlsr matches the hand computation on three studies", {
-  z <- do.call(zwlsr, SMALL)
+  z <- zwlsr(x1 = c(1, 2, 3), x2 = c(2, 2, 2), n1 = c(10, 10, 10), n2 = c(10, 10, 10))
   expect_equal(z$statistic, 0.9995673049526503, tolerance = 1e-12)
   expect_equal(z$df, 2)
   expect_equal(z$p_value, pf(z$statistic, 1, 2, lower.tail = FALSE))
 })
 
 test_that("zk matches the hand computation on three studies", {
-  z <- do.call(zk, SMALL)
+  z <- zk(x1 = c(1, 2, 3), x2 = c(2, 2, 2), n1 = c(10, 10, 10), n2 = c(10, 10, 10))
   expect_equal(z$statistic, (19 / 9)^2 / (43 / 27), tolerance = 1e-12)
   expect_equal(z$df, 2)
   expect_equal(z$p_value, pf(z$statistic, 1, 2, lower.tail = FALSE))

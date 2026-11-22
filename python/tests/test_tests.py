@@ -19,7 +19,7 @@ from riskdiff.rmath import QNORM_975, pf_upper, pnorm_upper
 
 
 def test_risk_differences():
-    d = t.risk_differences(*SMALL)
+    d = t.risk_differences([1, 2, 3], [2, 2, 2], [10, 10, 10], [10, 10, 10])
     assert np.allclose(d["y"], [-0.1, 0, 0.1])
     assert np.allclose(d["theta1"], [0.09, 0.16, 0.21])
     assert np.allclose(d["theta2"], [0.16] * 3)
@@ -81,14 +81,14 @@ def test_zlwls_is_the_log_transformation():
 
 
 def test_zwlsr_matches_the_hand_computation():
-    z = t.zwlsr(*SMALL)
+    z = t.zwlsr([1, 2, 3], [2, 2, 2], [10, 10, 10], [10, 10, 10])
     assert z["statistic"] == pytest.approx(0.9995673049526503, rel=1e-12)
     assert z["df"] == 2
     assert z["p_value"] == pf_upper(z["statistic"], 1, 2)
 
 
 def test_zk_matches_the_hand_computation():
-    z = t.zk(*SMALL)
+    z = t.zk([1, 2, 3], [2, 2, 2], [10, 10, 10], [10, 10, 10])
     assert z["statistic"] == pytest.approx((19 / 9) ** 2 / (43 / 27), rel=1e-12)
     assert z["df"] == 2
     assert z["p_value"] == pf_upper(z["statistic"], 1, 2)
