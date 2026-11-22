@@ -6,7 +6,7 @@
 #          record the unit tests compare R/ with. One change, so that the
 #          file runs on R >= 4.3: the input checks
 #          `|| is.na(X) == TRUE` are written `|| any(is.na(X))`.
-# Usage:   sourced by tests/testthat/helper-legacy.R and checks/check_python.sh.
+# Usage:   sourced by tests/testthat/helper-legacy.R.
 # -----------------------------------------------------------------------------
 
 # ----------------------- Q Weighted Least Squares -----------------------------

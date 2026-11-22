@@ -11,7 +11,8 @@
 # Outputs: results/table7_power.csv to results/table15_power.csv; with
 #          --rerun also the runs, in archive/power/ of the output folder
 #          (results/runs/B<B>/power/ when B is not 10000).
-# Usage:   python python/scripts/tables7_15_power.py [--rerun] [--B=10000] [--cores=2] [--help]
+# Usage:   python python/scripts/tables7_15_power.py [--rerun] [--B=10000]
+#          [--cores=2] [--help]
 #          --rerun: compute the 27 simulation blocks (seed 8791) instead of
 #                   reading the stored runs.
 #          --B:     replications per value of u.

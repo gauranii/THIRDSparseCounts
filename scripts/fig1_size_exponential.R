@@ -7,10 +7,12 @@
 #          for three settings of pi1 and k = 10, 15, 20.
 # Inputs:  archive/size/n1-exponential_*.csv (stored runs, 10000 replications);
 #          with --rerun the runs are computed instead.
-# Outputs: figures/Fig1_size_n1-exponential.pdf, results/fig1_size_exponential.csv (the values
-#          plotted); with --rerun also the runs, in archive/size/ of the
-#          output folder (results/runs/B<B>/size/ when B is not 10000).
-# Usage:   Rscript scripts/fig1_size_exponential.R [--rerun] [--B=10000] [--cores=2] [--help]
+# Outputs: figures/Fig1_size_n1-exponential.pdf,
+#          results/fig1_size_exponential.csv (the values plotted); with
+#          --rerun also the runs, in archive/size/ of the output folder
+#          (results/runs/B<B>/size/ when B is not 10000).
+# Usage:   Rscript scripts/fig1_size_exponential.R [--rerun] [--B=10000]
+#          [--cores=2] [--help]
 #          --rerun: compute the nine simulation blocks (seed 8791) instead
 #                   of reading the stored runs.
 #          --B:     replications per value of C.

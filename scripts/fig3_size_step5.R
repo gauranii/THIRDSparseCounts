@@ -7,10 +7,12 @@
 #          for three settings of pi1 and k = 10, 15, 20.
 # Inputs:  archive/size/n1-step5_*.csv (stored runs, 10000 replications);
 #          with --rerun the runs are computed instead.
-# Outputs: figures/Fig3_size_n1-step5.pdf, results/fig3_size_step5.csv (the values
-#          plotted); with --rerun also the runs, in archive/size/ of the
-#          output folder (results/runs/B<B>/size/ when B is not 10000).
-# Usage:   Rscript scripts/fig3_size_step5.R [--rerun] [--B=10000] [--cores=2] [--help]
+# Outputs: figures/Fig3_size_n1-step5.pdf,
+#          results/fig3_size_step5.csv (the values plotted); with
+#          --rerun also the runs, in archive/size/ of the output folder
+#          (results/runs/B<B>/size/ when B is not 10000).
+# Usage:   Rscript scripts/fig3_size_step5.R [--rerun] [--B=10000]
+#          [--cores=2] [--help]
 #          --rerun: compute the nine simulation blocks (seed 8791) instead
 #                   of reading the stored runs.
 #          --B:     replications per value of C.
