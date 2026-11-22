@@ -74,7 +74,8 @@ last digits.
 
 ## Data
 
-The three meta-analyses are typed from Tables 3 to 5 of the paper.
+The three meta-analyses are typed from Tables 3 to 5 of the paper
+([doi.org/10.1080/02331888.2019.1675162](https://doi.org/10.1080/02331888.2019.1675162)).
 
 - **Anti-infective-treated central venous catheters**, 18 trials
   (`data/niel_weise.csv`): Niël-Weise BS, Stijnen T, Van den Broek PJ.
