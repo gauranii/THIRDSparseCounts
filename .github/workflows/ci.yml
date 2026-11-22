@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# File:    .github/workflows/ci.yml
+# Paper:   Park and Gauran (2019). Testing the homogeneity of risk differences
+#          with sparse count data. Statistics 53(6):1306-1328.
+# Purpose: Continuous integration: run `nix flake check` on every push and
+#          pull request. The check builds every table and figure from the
+#          data and the stored runs, compares them with the paper, compares
+#          the R and the Python outputs, and runs the unit tests of both.
+# -----------------------------------------------------------------------------
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: nix flake check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - run: nix flake check --print-build-logs
