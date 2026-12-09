@@ -1,4 +1,4 @@
-# RiskDiffHomogeneity: testing the homogeneity of risk differences with sparse counts
+# THIRDSparseCounts: Testing for Homogeneity Involving Risk Differences with Sparse Counts
 
 Code for
 
