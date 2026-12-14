@@ -1,0 +1,5 @@
+"mode","output","B","files","values","not_identical","verdict","r_seconds","rcpp_seconds","cores","problems"
+"rerun","fig1_size_exponential","200",11,5174,0,"identical",14.4,2.6,4,""
+"rerun","fig2_size_step25","200",11,5174,0,"identical",14.1,2.5,4,""
+"rerun","fig3_size_step5","200",11,5174,0,"identical",15.2,2.6,4,""
+"rerun","tables7_15_power","200",36,6057,0,"identical",35.9,2.1,4,""
