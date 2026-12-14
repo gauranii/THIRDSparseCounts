@@ -130,7 +130,7 @@
         let
           row =
             command: text:
-            "  nix run .#${command}${lib.fixedWidthString (15 - builtins.stringLength command) " " ""}${text}";
+            "  nix run .#${command}${lib.fixedWidthString (16 - builtins.stringLength command) " " ""}${text}";
           rows = lib.mapAttrsToList (name: script: row name "scripts/${script}.R") scripts;
           pyRows = lib.mapAttrsToList (name: script: row "py-${name}" "python/scripts/${script}.py") scripts;
           rcppRows = lib.mapAttrsToList (
@@ -163,8 +163,8 @@
             (row "test" "unit tests of R/, rcpp/src/ and python/riskdiff/ in the current directory")
             (row "versions" "print the software versions")
             (row "help" "print this list (also: nix run . -- --help)")
-            "  nix flake check          build every output, compare it with the paper and R with Python and Rcpp, run the unit tests"
-            "  nix develop              a shell with the same R and Python"
+            "  nix flake check           build every output, compare it with the paper and R with Python and Rcpp, run the unit tests"
+            "  nix develop               a shell with the same R and Python"
             ""
             "Results are written to results/ and figures/ of the current directory (or of RISKDIFF_OUTPUT)."
             "Every command takes --help after -- (print what its script reads, writes and accepts)."
