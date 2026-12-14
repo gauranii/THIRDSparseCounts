@@ -1,5 +1,5 @@
 {
-  description = "RiskDiffHomogeneity: code for Park and Gauran (2019), Statistics 53(6):1306-1328";
+  description = "THIRDSparseCounts: code for Park and Gauran (2019), Statistics 53(6):1306-1328";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/f3aa7d3d72c2bc66e0f30f4262d7ec2e33c9eab2";
 
@@ -139,7 +139,7 @@
         in
         lib.concatStringsSep "\n" (
           [
-            "RiskDiffHomogeneity: code of Park and Gauran (2019), Statistics 53(6):1306-1328"
+            "THIRDSparseCounts: code of Park and Gauran (2019), Statistics 53(6):1306-1328"
             ""
             "One command per table and figure of the paper (R):"
           ]
