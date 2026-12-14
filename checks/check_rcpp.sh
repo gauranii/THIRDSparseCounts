@@ -106,6 +106,7 @@ done
 
 status=0
 mkdir -p "$tables"
+rm -f "$tables/rcpp_$mode.csv"  # may be a read-only copy of the stored table
 Rscript checks/compare_rcpp.R "$mode" "$work/$run" "$tables/rcpp_$mode.csv" "$B" $outputs \
   || status=1
 for other in archive rerun full; do
