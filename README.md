@@ -112,6 +112,7 @@ Python   3.14.7
 R        4.6.1
   ggplot2      4.0.3
   testthat     3.3.2
+  Rcpp         1.1.2
 ```
 
 ## Citation

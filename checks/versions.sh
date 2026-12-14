@@ -31,7 +31,7 @@ PY
   echo
   Rscript -e '
     cat(sprintf("R        %s.%s\n", R.version$major, R.version$minor))
-    for (name in c("ggplot2", "testthat")) {  # rEnv of flake.nix
+    for (name in c("ggplot2", "testthat", "Rcpp")) {  # rEnv of flake.nix
       cat(sprintf("  %-12s %s\n", name, as.character(packageVersion(name))))
     }'
 }

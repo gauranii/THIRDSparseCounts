@@ -14,13 +14,16 @@
       ];
       forEachSystem = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      # R with the packages the scripts load.
+      # R with the packages the scripts load: ggplot2 draws Figures 1 to 3,
+      # testthat runs the unit tests, Rcpp compiles the C++ files of
+      # rcpp/src/.
       rEnv =
         pkgs:
         pkgs.rWrapper.override {
           packages = with pkgs.rPackages; [
             ggplot2
             testthat
+            Rcpp
           ];
         };
 
@@ -88,13 +91,37 @@
         meta.description = "Build ${name} of the paper with the Python scripts";
       };
 
-      # The unit tests: testthat over tests/testthat/ and pytest over
-      # python/tests/. The Python tests that compare with R (marker
-      # against_r) are chosen with the arguments of unit_python.
+      # The same commands with the Rcpp scripts, as rcpp-<name>. The C++
+      # files are compiled on the first run (R calls the compiler it was
+      # built with, through make) and kept in the temporary folder of the
+      # machine, or in RISKDIFF_RCPP_CACHE.
+      compilerPath = pkgs: "${pkgs.gnumake}/bin:${pkgs.stdenv.cc}/bin";
+      rcppRunner =
+        pkgs: name: names:
+        pkgs.writeShellScript "riskdiff-rcpp-${name}" ''
+          set -euo pipefail
+          export RISKDIFF_OUTPUT="''${RISKDIFF_OUTPUT:-$PWD}"
+          export PATH=${compilerPath pkgs}:$PATH
+          cd ${self}
+          for script in ${lib.concatStringsSep " " names}; do
+            ${rEnv pkgs}/bin/Rscript "rcpp/scripts/$script.R" "$@"
+          done
+        '';
+      rcppApp = pkgs: name: names: {
+        type = "app";
+        program = "${rcppRunner pkgs name names}";
+        meta.description = "Build ${name} of the paper with the Rcpp scripts";
+      };
+
+      # The unit tests: testthat over tests/testthat/ and
+      # rcpp/tests/testthat/, and pytest over python/tests/. The Python tests
+      # that compare with R (marker against_r) are chosen with the arguments
+      # of unit_python.
       unitTests = pkgs: ''
         export PYTHONDONTWRITEBYTECODE=1
-        export PATH=${rEnv pkgs}/bin:${pyEnv pkgs}/bin:$PATH
+        export PATH=${rEnv pkgs}/bin:${pyEnv pkgs}/bin:${compilerPath pkgs}:$PATH
         unit_r() { Rscript tests/testthat.R; }
+        unit_rcpp() { Rscript rcpp/tests/testthat.R; }
         unit_python() { python -m pytest -p no:cacheprovider python/tests "$@"; }
       '';
 
@@ -106,6 +133,9 @@
             "  nix run .#${command}${lib.fixedWidthString (15 - builtins.stringLength command) " " ""}${text}";
           rows = lib.mapAttrsToList (name: script: row name "scripts/${script}.R") scripts;
           pyRows = lib.mapAttrsToList (name: script: row "py-${name}" "python/scripts/${script}.py") scripts;
+          rcppRows = lib.mapAttrsToList (
+            name: script: row "rcpp-${name}" "rcpp/scripts/${script}.R"
+          ) scripts;
         in
         lib.concatStringsSep "\n" (
           [
@@ -123,11 +153,17 @@
           ++ [
             (row "py-all" "every table and figure")
             ""
+            "The same outputs with the Rcpp scripts (the simulation in C++):"
+          ]
+          ++ rcppRows
+          ++ [
+            (row "rcpp-all" "every table and figure")
+            ""
             "Other commands:"
-            (row "test" "unit tests of R/ and python/riskdiff/ in the current directory")
+            (row "test" "unit tests of R/, rcpp/src/ and python/riskdiff/ in the current directory")
             (row "versions" "print the software versions")
             (row "help" "print this list (also: nix run . -- --help)")
-            "  nix flake check          build every output, compare it with the paper and R with Python, run the unit tests"
+            "  nix flake check          build every output, compare it with the paper and R with Python and Rcpp, run the unit tests"
             "  nix develop              a shell with the same R and Python"
             ""
             "Results are written to results/ and figures/ of the current directory (or of RISKDIFF_OUTPUT)."
@@ -163,9 +199,13 @@
         pkgs:
         lib.mapAttrs (name: script: app pkgs name [ script ]) scripts
         // lib.mapAttrs' (name: script: lib.nameValuePair "py-${name}" (pyApp pkgs name [ script ])) scripts
+        // lib.mapAttrs' (
+          name: script: lib.nameValuePair "rcpp-${name}" (rcppApp pkgs name [ script ])
+        ) scripts
         // {
           all = app pkgs "all" (lib.attrValues scripts);
           py-all = pyApp pkgs "all" (lib.attrValues scripts);
+          rcpp-all = rcppApp pkgs "all" (lib.attrValues scripts);
           versions = {
             type = "app";
             program = "${pkgs.writeShellScript "riskdiff-versions" ''
@@ -181,9 +221,10 @@
               set -euo pipefail
               ${unitTests pkgs}
               unit_r
+              unit_rcpp
               unit_python "$@"
             ''}";
-            meta.description = "Run the unit tests of the R and the Python code in the current directory";
+            meta.description = "Run the unit tests of the R, the Rcpp and the Python code in the current directory";
           };
           help = helpApp pkgs;
           # `nix run . -- --help` prints the same list.
@@ -217,6 +258,16 @@
           cd ${self}
           unit_r | tee $TMPDIR/unit-r.txt
           cp $TMPDIR/unit-r.txt $out
+        '';
+
+        # The unit tests of the Rcpp version (testthat, rcpp/tests/testthat/):
+        # every C++ function of rcpp/src/ against its R function.
+        unit-rcpp = pkgs.runCommand "riskdiff-unit-rcpp" { } ''
+          export HOME=$TMPDIR RISKDIFF_RCPP_CACHE=$TMPDIR/compiled
+          ${unitTests pkgs}
+          cd ${self}
+          unit_rcpp | tee $TMPDIR/unit-rcpp.txt
+          cp $TMPDIR/unit-rcpp.txt $out
         '';
 
         # The unit tests of every function in python/riskdiff/ (pytest,
@@ -253,6 +304,21 @@
               bash checks/versions.sh --check
               cp $TMPDIR/PYTHON.md $out
             '';
+
+        # Build every output with the R and with the Rcpp scripts and compare
+        # the two, byte for byte, with the defaults of the scripts and with
+        # every simulation block rerun (B = 200); the result is the comparison
+        # (checks/RCPP.md, with the stored comparison of the full runs).
+        rcpp = pkgs.runCommand "riskdiff-rcpp" { nativeBuildInputs = [ (rEnv pkgs) ]; } ''
+          export HOME=$TMPDIR CORES=4 B=200
+          export PATH=${compilerPath pkgs}:$PATH
+          cd ${self}
+          bash checks/check_rcpp.sh archive $TMPDIR/work $TMPDIR/RCPP.md $TMPDIR \
+            || { cat $TMPDIR/RCPP.md; exit 1; }
+          bash checks/check_rcpp.sh rerun $TMPDIR/work $TMPDIR/RCPP.md $TMPDIR \
+            || { cat $TMPDIR/RCPP.md; exit 1; }
+          cp $TMPDIR/RCPP.md $out
+        '';
       });
 
       formatter = forEachSystem (pkgs: pkgs.nixfmt-rfc-style);
