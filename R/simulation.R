@@ -106,13 +106,16 @@ run_blocks <- function(kind, block_table, folder, B, cores = 1, settings = PAPER
                              seed = settings$seed, alpha = settings$alpha)
     file <- file.path(folder, block$file)
     write_csv(result, file)
-    log_message("wrote %s", file)
     file
   }
   files <- parallel::mclapply(seq_len(nrow(block_table)), one, mc.cores = cores,
                               mc.preschedule = FALSE)
   failed <- vapply(files, function(f) inherits(f, "try-error") || is.null(f), TRUE)
   if (any(failed)) stop("blocks failed: ", paste(block_table$file[failed], collapse = ", "))
+  # Printed here, in block order, and not by the parallel processes: lines
+  # printed at the same time by two processes can mix, and the printed
+  # output must not depend on which block ends first.
+  for (file in unlist(files)) log_message("wrote %s", file)
   invisible(unlist(files))
 }
 
