@@ -176,3 +176,9 @@ R        4.6.1
 ## Citation
 
 Please cite the paper above when you use this code.
+
+## License
+
+The code is under the MIT License (`LICENSE`). The data in `data/` are the
+counts printed in the published meta-analyses cited in Data; cite those
+papers when you use them.

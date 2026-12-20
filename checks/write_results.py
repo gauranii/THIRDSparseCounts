@@ -62,13 +62,6 @@ table(["Output", "Cells", "Equal", "Largest difference", "Status"],
       [(NAMES.get(r["output"], f"`{r['output']}`"), r["cells"], r["equal"], r["max_diff"],
         r["status"]) for r in tables])
 
-columns = rows("table6_columns.csv")
-if columns:
-    print("Columns of Table 6, compared in the printed order:")
-    print()
-    table(["Paper column", "Repository column"],
-          [(r["paper column"], r["repository column"]) for r in columns])
-
 print("## Figures")
 print()
 print("The 720 values each figure plots (8 tests, 10 values of C, 9 panels), compared with")

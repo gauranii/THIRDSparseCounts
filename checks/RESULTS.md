@@ -31,19 +31,6 @@ have no numbers to compare.
 | Table 14 | 240 | 240 | 0.0000 | OK |
 | Table 15 | 240 | 240 | 0.0000 | OK |
 
-Columns of Table 6, compared in the printed order:
-
-| Paper column | Repository column |
-|---|---|
-| Tnew | Tnew |
-| QWLS | QWLS |
-| Z2WLS | ZWLS |
-| ZLWLS | ZLWLS |
-| Z2WLSR | ZV |
-| Z2V | ZK |
-| Z2K | ZWLSR |
-| Qs | Qs |
-
 ## Figures
 
 The 720 values each figure plots (8 tests, 10 values of C, 9 panels), compared with
