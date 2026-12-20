@@ -1,4 +1,4 @@
-# THIRDSparseCounts: Testing for Homogeneity Involving Risk Differences with Sparse Counts
+# THIRDSparseCounts: <ins>T</ins>esting for <ins>H</ins>omogeneity <ins>I</ins>nvolving <ins>R</ins>isk <ins>D</ins>ifferences with Sparse Counts
 
 Code for
 
