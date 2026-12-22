@@ -59,16 +59,17 @@ and the power tables read the stored simulation runs in `archive/`; add
 | Table 4, Hornbuckle et al. data | `table4_hornbuckle` | `data/hornbuckle.csv` | data | 14 cells against the paper |
 | Table 5, Pursnani et al. data | `table5_pursnani` | `data/pursnani.csv` | data | 18 cells against the paper |
 | Table 6, p-values of the eight tests | `table6_pvalues` | `data/*.csv` | data, recomputed | 24 cells against the paper |
-| Figure 1, size, n1i = 20 x 2^((i - 1) mod 7) | `fig1_size_exponential` | `archive/size/n1-exponential_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the figure file of 2018 |
-| Figure 2, size, n1i = n1,i-1 + 25 i | `fig2_size_step25` | `archive/size/n1-step25_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the figure file of 2018 |
-| Figure 3, size, n1i = n1,i-1 + 5 i | `fig3_size_step5` | `archive/size/n1-step5_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the figure file of 2018 |
-| Tables 7 to 15, power (online supplement) | `tables7_15_power` | `archive/power/*.csv` | stored runs (`--rerun` recomputes) | 240 cells per table against the tables of the manuscript |
+| Figure 1, size, n1i = 20 x 2^((i - 1) mod 7) | `fig1_size_exponential` | `archive/size/n1-exponential_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the values plotted in the figures of the paper |
+| Figure 2, size, n1i = n1,i-1 + 25 i | `fig2_size_step25` | `archive/size/n1-step25_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the values plotted in the figures of the paper |
+| Figure 3, size, n1i = n1,i-1 + 5 i | `fig3_size_step5` | `archive/size/n1-step5_*.csv` | stored runs (`--rerun` recomputes) | 720 points against the values plotted in the figures of the paper |
+| Tables 7 to 15, power (online supplement) | `tables7_15_power` | `archive/power/*.csv` | stored runs (`--rerun` recomputes) | 240 cells per table against the published online supplement |
 
 `checks/RESULTS.md` records the comparison with the paper,
 `checks/PYTHON.md` the comparison of R with Python and `checks/RCPP.md` the
 comparison of R with Rcpp. The numbers compared are
-in `checks/paper_values.csv`, written by `checks/extract_paper_values.py`
-from the excerpts in `checks/sources/`. Every function in `R/` and
+in `checks/paper_values.csv` (the tables) and `checks/figure_values.csv`
+(the values plotted in the figures of the paper). The original figure files
+are available on request. Every function in `R/` and
 `python/riskdiff/` has unit tests (`tests/testthat/`, `python/tests/`); the R
 tests also compare each test statistic and the simulation with the functions
 of the original runs, kept in `checks/legacy/`. The tests in `rcpp/tests/`

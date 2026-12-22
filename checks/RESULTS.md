@@ -8,7 +8,7 @@ All 22 checks agree.
 ## Tables
 
 Cells compared with the published paper (Tables 3 to 6) and with the power tables of
-the manuscript of 2018-05-28 (Tables 7 to 15). `data/*.csv` are the files the study
+the published online supplement (Tables 7 to 15). `data/*.csv` are the files the study
 tables are made from. Table 1 lists settings and Table 2 is a summary in words; they
 have no numbers to compare.
 
@@ -34,16 +34,16 @@ have no numbers to compare.
 ## Figures
 
 The 720 values each figure plots (8 tests, 10 values of C, 9 panels), compared with
-the values read from the figure file of 2018-01-23 and from the file the script
-draws. A value read from a pdf file is exact to about 0.00005; two values are equal
-when they differ by at most 0.0001.
+the values plotted in the figures of the paper (`checks/figure_values.csv`) and with
+the values read from the file the script draws. A value read from a figure file is
+exact to about 0.00005; two values are equal when they differ by at most 0.0001.
 
 | Figure | Compared with | Points | Equal | Largest difference | Status |
 |---|---|---|---|---|---|
-| Figure 1 | figure of 2018-01-23 | 720 | 720 | 0.00005 | OK |
+| Figure 1 | figure of the paper | 720 | 720 | 0.00005 | OK |
 | Figure 1 | figure drawn by the script | 720 | 720 | 0.00005 | OK |
-| Figure 2 | figure of 2018-01-23 | 720 | 720 | 0.00003 | OK |
+| Figure 2 | figure of the paper | 720 | 720 | 0.00003 | OK |
 | Figure 2 | figure drawn by the script | 720 | 720 | 0.00003 | OK |
-| Figure 3 | figure of 2018-01-23 | 720 | 720 | 0.00004 | OK |
+| Figure 3 | figure of the paper | 720 | 720 | 0.00004 | OK |
 | Figure 3 | figure drawn by the script | 720 | 720 | 0.00003 | OK |
 

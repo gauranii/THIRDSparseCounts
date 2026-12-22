@@ -2,16 +2,18 @@
 # File:    checks/check_figures.py
 # Paper:   Park and Gauran (2019). Testing the homogeneity of risk differences
 #          with sparse count data. Statistics 53(6):1306-1328.
-# Purpose: Compare the size figures with the figure files of 2018-01-23
-#          (checks/sources/): read the 720 plotted values of each 2018 file
-#          and of each file the scripts draw, and compare both with the
-#          values the scripts plot (results/fig<N>_*.csv).
+# Purpose: Compare the size figures with the values plotted in the figures
+#          of the paper (checks/figure_values.csv, 720 values per figure;
+#          row and column of the panel, test and position on the line, all
+#          from 1) and with the 720 values read from each file the scripts
+#          draw: both are compared with the values the scripts plot
+#          (results/fig<N>_*.csv).
 # Usage:   python3 checks/check_figures.py <results dir> <figures dir>
 #          <checks output dir>
 #          Run from the repository root. Standard library only.
 # Outputs: <checks output dir>/figures.csv (figure, check, points, equal,
 #          max_diff, status); prints one line per check; exit status 1 if a
-#          figure differs. A value read from a pdf file is exact to about
+#          figure differs. A value read from a figure file is exact to about
 #          0.00005, so two values are equal when they differ by at most
 #          0.0001. A figure whose values are not in the results folder is
 #          reported as not built.
@@ -27,25 +29,36 @@ from pdf_data import size_lines  # noqa: E402
 results, figures, out = sys.argv[1:4]
 os.makedirs(out, exist_ok=True)
 
-FIGURES = {"Figure 1": ("fig1_size_exponential.csv", "Fig1_size_n1-exponential.pdf",
-                        "Fig1_size_2018-01-23.pdf"),
-           "Figure 2": ("fig2_size_step25.csv", "Fig2_size_n1-step25.pdf",
-                        "Fig2_size_2018-01-23.pdf"),
-           "Figure 3": ("fig3_size_step5.csv", "Fig3_size_n1-step5.pdf",
-                        "Fig3_size_2018-01-23.pdf")}
+FIGURES = {"Figure 1": ("fig1_size_exponential.csv", "Fig1_size_n1-exponential.pdf"),
+           "Figure 2": ("fig2_size_step25.csv", "Fig2_size_n1-step25.pdf"),
+           "Figure 3": ("fig3_size_step5.csv", "Fig3_size_n1-step5.pdf")}
+PAPER = os.path.join(HERE, "figure_values.csv")
 TOLERANCE = 0.0001
 NOT_BUILT = "not built: no stored runs in archive/"
 
 
-def compare(values, pdf):
-    """Compare plotted values with the lines of a pdf file.
+def paper_lines(figure):
+    """The values plotted in a figure of the paper (checks/figure_values.csv).
+
+    Returns: dict {(row, column, test): [ten sizes]}, rows and columns from 0,
+    as size_lines() returns for a pdf file.
+    """
+    lines = {}
+    for row in csv.DictReader(open(PAPER)):
+        if row["figure"] == figure:
+            key = (int(row["row"]) - 1, int(row["column"]) - 1, row["test"])
+            lines.setdefault(key, {})[int(row["position"])] = float(row["value"])
+    return {key: [line[position] for position in sorted(line)] for key, line in lines.items()}
+
+
+def compare(values, lines):
+    """Compare plotted values with the lines of a figure.
 
     Returns: points, equal, largest absolute difference.
     """
     rows = list(csv.DictReader(open(values)))
     pis = list(dict.fromkeys(row["pi"] for row in rows))
     ks = sorted({int(row["k"]) for row in rows})
-    lines = size_lines(pdf)
     equal, worst = 0, 0.0
     for row in rows:
         key = (ks.index(int(row["k"])), pis.index(row["pi"]), row["test"])
@@ -58,16 +71,17 @@ def compare(values, pdf):
 
 
 report = []
-for figure, (values, drawn, published) in FIGURES.items():
+for figure, (values, drawn) in FIGURES.items():
     values = os.path.join(results, values)
-    checks = [("figure of 2018-01-23", os.path.join(HERE, "sources", published)),
-              ("figure drawn by the script", os.path.join(figures, drawn))]
-    for check, pdf in checks:
-        if not os.path.exists(values) or not os.path.exists(pdf):
+    drawn = os.path.join(figures, drawn)
+    checks = [("figure of the paper", PAPER, lambda: paper_lines(figure)),
+              ("figure drawn by the script", drawn, lambda: size_lines(drawn))]
+    for check, source, lines in checks:
+        if not os.path.exists(values) or not os.path.exists(source):
             report.append({"figure": figure, "check": check, "points": 720, "equal": "",
                            "max_diff": "", "status": NOT_BUILT})
             continue
-        points, equal, worst = compare(values, pdf)
+        points, equal, worst = compare(values, lines())
         report.append({"figure": figure, "check": check, "points": points, "equal": equal,
                        "max_diff": f"{worst:.5f}", "status": "OK" if points == equal else "FAIL"})
 
